@@ -69,20 +69,20 @@ export default function useCampaignAnalyticsPanels({
   }, [campaignId, enabled, refreshKey, loadOverview, resetOverview]);
 
   useEffect(() => {
-    if (!campaignId || analyticsTab !== 'backers') {
+    if (!campaignId || !enabled || analyticsTab !== 'backers') {
       resetBackers();
       return;
     }
     loadBackers(campaignId);
-  }, [campaignId, analyticsTab, loadBackers, resetBackers]);
+  }, [campaignId, enabled, analyticsTab, loadBackers, resetBackers]);
 
   const retryOverview = useCallback(() => {
     if (campaignId && enabled) loadOverview(campaignId);
   }, [campaignId, enabled, loadOverview]);
 
   const retryBackers = useCallback(() => {
-    if (campaignId && analyticsTab === 'backers') loadBackers(campaignId);
-  }, [campaignId, analyticsTab, loadBackers]);
+    if (campaignId && enabled && analyticsTab === 'backers') loadBackers(campaignId);
+  }, [campaignId, enabled, analyticsTab, loadBackers]);
 
   return {
     overview: overview.state,
